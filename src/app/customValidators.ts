@@ -8,7 +8,7 @@ export function noWhitespaceValidator(): ValidatorFn {
 }
 export function timelineValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
-    const originalYear = control.get('')?.value;
+    const originalYear = control.get('releaseYear')?.value;
     const remakeYear = control.get('remakeYear')?.value;
     if (originalYear && remakeYear && Number(remakeYear) < Number(originalYear)) {
       return { invalidTimeline: true };
