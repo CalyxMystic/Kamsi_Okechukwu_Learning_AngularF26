@@ -56,11 +56,9 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 # API
 
-The name of the API I am using is freetogame.
+The name of the API I am using is CheapShark.
 
-Link: https://www.freetogame.com/api-doc
-
-Example request: GET https://free-to-play-games-database.p.rapidapi.com/api/games?platform=browser&category=mmorpg&sort-by=release-date
+Link:  https://cheapshark.com
 
 I chose HttpClient and Observable because it stores the signal so a zoneless app knows to update the view.
 
