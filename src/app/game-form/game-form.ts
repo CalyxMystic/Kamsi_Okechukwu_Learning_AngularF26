@@ -20,7 +20,7 @@ export class GameForm {
 
   gameForm=this.fb.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
-    genre: ['', Validators.required, noWhitespaceValidator()],
+    genre: ['', [Validators.required, noWhitespaceValidator()]],
     copiesSold: [''],
     isOwned: [''],
     releaseYear: ['', Validators.required],
