@@ -3,7 +3,7 @@ import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import {Game} from './shared/models/game';
 import {EditGuard} from './services/editGuard';
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet,RouterLinkActive, RouterLink],
   selector: 'app-root',
   styleUrl: './game-card.scss',
   templateUrl: './app.html',
