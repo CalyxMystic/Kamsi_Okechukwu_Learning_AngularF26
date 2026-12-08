@@ -1,7 +1,7 @@
 export interface Game {
   id:number
-  name:string
+  title:string
   genre:string
-  copiesSold:string|number
+  copiesSold:string
   isOwned?:boolean
 }
