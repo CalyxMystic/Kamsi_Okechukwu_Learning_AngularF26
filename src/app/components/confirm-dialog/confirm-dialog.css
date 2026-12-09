@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  background: var(--mat-sys-surface, #1e1e2e);
+  color: var(--mat-sys-on-surface, #f4f4fc);
+}
+
+mat-dialog-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+button {
+  color: var(--mat-sys-on-primary, #ffffff);
+  background: var(--mat-sys-primary, #6750a4);
+}
