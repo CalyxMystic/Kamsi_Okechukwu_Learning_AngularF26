@@ -1,9 +1,12 @@
 import {Component, computed, inject, input, OnDestroy, OnInit} from '@angular/core';
 import {GameService} from '../services/game';
 import {Router} from '@angular/router';
+import {Confirm} from '../directives/confirm';
 
 @Component({
-  imports: [],
+  imports: [
+    Confirm
+  ],
   selector: 'app-game-detail',
   styleUrl: './game-detail.css',
   templateUrl: './game-detail.html',
@@ -32,4 +35,9 @@ export class GameDetail implements OnInit,OnDestroy{
 
   game = computed(() =>
   this.gameService.gameList().find(g => g.gameID === this.id()))
+
+  deleteGame(gameID: string): void {
+    this.gameService.removeItem(gameID);
+    this.router.navigate(['/games']);
+  }
 }
