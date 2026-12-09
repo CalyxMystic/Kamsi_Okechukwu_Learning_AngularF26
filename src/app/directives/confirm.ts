@@ -2,6 +2,7 @@ import {Directive, input, output} from '@angular/core';
 
 @Directive({
   selector: '[appConfirm]',
+  host:{'(click)':'onClick()'}
 })
 export class Confirm {
   message = input('Are you sure?', { alias: 'appConfirm' });

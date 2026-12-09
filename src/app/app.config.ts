@@ -8,7 +8,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     provideBrowserGlobalErrorListeners(),
     {provide: GAME_CONFIG,
-      useValue: {apiBaseUrl: 'https://cheapshark.com:',
+      useValue: {apiBaseUrl: 'https://cheapshark.com',
       defaultCategory:'all',},
     }]
-};
+}
