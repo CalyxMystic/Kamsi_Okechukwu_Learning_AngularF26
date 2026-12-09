@@ -1,5 +1,4 @@
 <h1>Video Game API</h1>
-<router-outlet/>
 <nav class="nav-bar">
   <a routerLink="/games" routerLinkActive="active">Games</a>
   <a routerLink="/games/add" routerLinkActive="active">Add Game</a>
@@ -7,3 +6,4 @@
     {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
   </button>
 </nav>
+<router-outlet/>
