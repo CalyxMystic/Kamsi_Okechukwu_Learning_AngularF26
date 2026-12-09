@@ -1,17 +1,25 @@
-import {computed, effect, inject, Injectable, signal} from '@angular/core';
+import {computed, effect, inject, Injectable} from '@angular/core';
 import {Game} from '../shared/models/game';
 import {GAME_CONFIG} from '../shared/models/config/game-config';
+import {httpResource} from '@angular/common/http';
 
 @Injectable({providedIn: 'root'})
 export class GameService {
   private config = inject(GAME_CONFIG);
 
-  private game = signal<Game[]>([]);
-  gameList = this.game.asReadonly();
-
-  ownership = computed(() =>
-    this.gameList().filter(game => game.isOwned)
+  private gamesResource = httpResource<Game[]>(
+    () => ({
+      url: `${this.config.apiBaseUrl}/games`,
+      params: { title: 'batman', limit: 20 },
+    }),
+    { defaultValue: [] },
   );
+  private game = this.gamesResource.value;
+  gameList = computed(() => (this.gamesResource.error() ? [] : this.game()));
+  isLoading = this.gamesResource.isLoading;
+  error = this.gamesResource.error;
+  ownership=computed(() => [] as Game[])
+
   gameCount = computed(() =>
     this.gameList().length
   );
@@ -22,13 +30,7 @@ export class GameService {
     return `${Math.round((this.ownership().length / total) * 100)}%`;
   });
 
-  filteredGames = computed(() => {
-    let category = this.config.defaultCategory;
-    let games = this.gameList();
-    return category === 'all' ? games : games.filter(
-      game => game.genre === category
-    );
-  });
+  filteredGames = computed(() => this.gameList());
 
   constructor() {
     effect(() => {
@@ -42,13 +44,13 @@ export class GameService {
 
   updateGame(updatedGame: Game) {
     this.game.update(list =>
-      list.map(item => item.id === updatedGame.id ? updatedGame : item)
+      list.map(item => item.gameID === updatedGame.gameID ? updatedGame : item)
     );
   }
 
-  removeItem(id: number) {
+  removeItem(id: string) {
     this.game.update(
-      list => list.filter(i => i.id !== id)
+      list => list.filter(i => i.gameID !== id)
     );
   }
 }

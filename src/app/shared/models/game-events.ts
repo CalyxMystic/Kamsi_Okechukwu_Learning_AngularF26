@@ -1,4 +1,4 @@
 export interface GameEvents {
-  id:number;
+  id:string;
   action:'openGame';
 }

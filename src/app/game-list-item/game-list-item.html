@@ -1,22 +1,12 @@
 <div class="Cool" (click)="handleClick()" style="cursor: pointer;">
-  <h1>{{ game().title }}</h1>
-  <h3>Genre: {{ game().genre }}</h3>
-  <h3>Copies Sold: {{ game().copiesSold }}</h3>
-  <div class="badge-row">
-    @switch (game().genre) {
-      @case ('Role-playing') { <span class="Cool-item">Role-Playing</span> }
-      @case ('Action-Adventure') { <span class="Cool-item">Action-Adventure</span> }
-      @case ('2D Metroidvania') { <span class="Cool-item">2D Metroidvania</span> }
-      @default { <span class="Cool-item">Other</span> }
-    }
-  </div>
-  <div class="status-row">
-    @if (game().isOwned) {
-      <p class="status">Ownership Available</p>
-    } @else {
-      <span class="status--missing">Ownership Unavailable</span>
-    }
-  </div>
+  <img [src]="game().thumb" [alt]="game().external" />
+  <h1>{{ game().external }}</h1>
+  <h3>Cheapest: ${{ game().cheapest }}</h3>
+  @if (game().steamAppID) {
+    <span class="Cool-item">Steam #{{ game().steamAppID }}</span>
+  } @else {
+    <span class="status--missing">No Steam ID</span>
+  }
   <p class="click-hint" style="font-size: 0.75rem; opacity: 0.6; margin-top: auto;">
     Click to view details →
   </p>

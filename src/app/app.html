@@ -2,7 +2,7 @@
 <router-outlet/>
 <nav class="nav-bar">
   <a routerLink="/games" routerLinkActive="active">Games</a>
-  <a routerLink="/game/add" routerLinkActive="active">Add Game</a>
+  <a routerLink="/games/add" routerLinkActive="active">Add Game</a>
   <button (click)="guardService.toggleGuard()" class="toggle-btn">
     {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
   </button>
