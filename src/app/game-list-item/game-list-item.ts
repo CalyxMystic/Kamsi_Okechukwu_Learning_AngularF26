@@ -6,7 +6,9 @@ import {GameEvents} from '../shared/models/game-events';
   selector: 'app-game-list-item',
   styleUrl: '../game-card.scss',
   templateUrl: './game-list-item.html',
+  hostDirectives: [{ directive: Highlight, inputs: ['appHighlight: highlightColor'] },]
 })
+
 export class GameListItem {
   game=input.required<Game>();
   openGame=output<GameEvents>();
