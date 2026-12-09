@@ -3,6 +3,7 @@ import {FormArray, FormBuilder, ReactiveFormsModule, Validators} from '@angular/
 import {GameService} from '../services/game';
 import {Router} from '@angular/router';
 import {noWhitespaceValidator, timelineValidator} from '../customValidators';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -14,6 +15,8 @@ export class GameForm {
   private fb=inject(FormBuilder)
   private service =inject(GameService)
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
+
   id = input<string>();
   firstField=viewChild<ElementRef<HTMLInputElement>>('firstField');
   isEditMode = computed(() => !!this.id());
@@ -47,12 +50,15 @@ export class GameForm {
     const value = this.gameForm.getRawValue();
     if (this.isEditMode()) {
       this.service.updateGame({ gameID: this.id()!, ...value as any });
+      this.snackBar.open('Game updated', 'OK', { duration: 2500 });
       this.router.navigate(['/games', this.id()]);
     } else {
       this.service.addGame({ gameID: crypto.randomUUID(), ...value as any });
+      this.snackBar.open('Game added', 'OK', { duration: 2500 });
       this.gameForm.reset({ releaseYear: 'false' });
     }
   }
+
   get tagsArray(): FormArray{
     return this.gameForm.get('tags') as FormArray;
   }
