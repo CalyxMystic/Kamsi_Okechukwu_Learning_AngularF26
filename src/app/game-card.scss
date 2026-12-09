@@ -27,7 +27,7 @@
 
   &:hover {
     transform: translateY(-4px);
-    border-color: #8b5cf6;
+    border-color: var(--mat-sys-primary);
     box-shadow: 0 12px 30px rgba(139, 92, 246, 0.16);
   }
 

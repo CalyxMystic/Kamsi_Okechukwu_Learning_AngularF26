@@ -42,19 +42,17 @@ export class GameForm {
       }
     });
   }
-
   onSubmit(): void {
     if (this.gameForm.invalid) return;
     const value = this.gameForm.getRawValue();
     if (this.isEditMode()) {
-      this.service.updateGame({ id: Number(this.id()), ...value as any});
+      this.service.updateGame({ gameID: this.id()!, ...value as any });
       this.router.navigate(['/games', this.id()]);
     } else {
-      this.service.addGame({ id: Date.now(), ...value as any});
+      this.service.addGame({ gameID: crypto.randomUUID(), ...value as any });
       this.gameForm.reset({ releaseYear: 'false' });
     }
   }
-
   get tagsArray(): FormArray{
     return this.gameForm.get('tags') as FormArray;
   }
@@ -66,3 +64,4 @@ export class GameForm {
     this.tagsArray.removeAt(index);
   }
 }
+
