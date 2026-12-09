@@ -2,6 +2,7 @@ import {Component, computed, inject, input, OnDestroy, OnInit} from '@angular/co
 import {GameService} from '../services/game';
 import {Router} from '@angular/router';
 import {Confirm} from '../directives/confirm';
+import {Saved} from '../services/saved';
 
 @Component({
   imports: [
@@ -40,4 +41,5 @@ export class GameDetail implements OnInit,OnDestroy{
     this.gameService.removeItem(gameID);
     this.router.navigate(['/games']);
   }
+  protected saved = inject(Saved);
 }

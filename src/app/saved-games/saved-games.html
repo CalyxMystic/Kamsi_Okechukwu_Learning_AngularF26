@@ -1,0 +1,10 @@
+<h2>Saved</h2>
+
+@for (game of savedGames(); track game.gameID) {
+  <div>
+    <a [routerLink]="['/games', game.gameID]">{{ game.external }}</a>
+    <button type="button" (click)="saved.toggle(game.gameID)">Unsave</button>
+  </div>
+} @empty {
+  <p>No saved games.</p>
+}

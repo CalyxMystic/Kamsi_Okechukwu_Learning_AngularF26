@@ -9,6 +9,7 @@
       <span class="status--missing">No Steam ID</span>
     }
     <button type="button" [appConfirm]="'Delete ' + g.external + '?'" (confirmed)="deleteGame(g.gameID)">Delete</button>
+    <button type="button" (click)="saved.toggle(g.gameID)">{{ saved.isSaved(g.gameID) ? 'Unsave' : 'Save' }}</button>
   } @else {
     <p>Game details not found. The requested ID could be broken or missing.</p>
   }
