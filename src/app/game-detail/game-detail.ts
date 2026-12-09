@@ -1,4 +1,5 @@
 import {Component, computed, inject, input, OnDestroy, OnInit} from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import {GameService} from '../services/game';
 import {Router} from '@angular/router';
 import {Confirm} from '../directives/confirm';
@@ -14,6 +15,9 @@ import {Saved} from '../services/saved';
 })
 export class GameDetail implements OnInit,OnDestroy{
   private openedAt=0;
+  private snackBar = inject(MatSnackBar);
+  protected saved = inject(Saved);
+
   ngOnInit(): void {
     this.openedAt=Date.now();
     const selectedGame = this.game();
@@ -39,7 +43,16 @@ export class GameDetail implements OnInit,OnDestroy{
 
   deleteGame(gameID: string): void {
     this.gameService.removeItem(gameID);
+    this.snackBar.open('Game deleted', 'OK', { duration: 2500 });
     this.router.navigate(['/games']);
   }
-  protected saved = inject(Saved);
+
+  toggleSave(gameID: string): void {
+    this.saved.toggle(gameID);
+    this.snackBar.open(
+      this.saved.isSaved(gameID) ? 'Saved' : 'Removed from saved',
+      'OK',
+      { duration: 2500 }
+    );
+  }
 }
