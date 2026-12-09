@@ -59,7 +59,7 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 The name of the API I am using is CheapShark.
 
 Link:  https://cheapshark.com
-
+Example URL: https://www.cheapshark.com/api/1.0/games?title=batman
 I chose HttpClient and Observable because it stores the signal so a zoneless app knows to update the view.
 
 # LAZY LOADING
