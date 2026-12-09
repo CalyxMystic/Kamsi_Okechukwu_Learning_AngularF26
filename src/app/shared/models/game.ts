@@ -1,7 +1,7 @@
 export interface Game {
-  id:number
-  title:string
-  genre:string
-  copiesSold:string
-  isOwned?:boolean
+  gameID: string;
+  external: string;
+  cheapest: string;
+  thumb: string;
+  steamAppID?: string | null;
 }

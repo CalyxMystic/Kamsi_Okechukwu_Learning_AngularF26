@@ -35,7 +35,7 @@ export class GameForm {
     effect(() => {
       let currentId = this.id();
       if (currentId) {
-        let existingGame = this.service.gameList().find(g => g.id === Number(currentId));
+        const existingGame = this.service.gameList().find(g => g.gameID === currentId);
         if (existingGame) {
           this.gameForm.patchValue(existingGame as any);
         }

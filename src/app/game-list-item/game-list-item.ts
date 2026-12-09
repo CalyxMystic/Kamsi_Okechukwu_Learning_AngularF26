@@ -12,7 +12,7 @@ export class GameListItem {
   openGame=output<GameEvents>();
 
   handleClick():void{
-    this.openGame.emit({id:this.game().id,
+    this.openGame.emit({id:this.game().gameID,
       action:'openGame'});
   }
 }

@@ -12,12 +12,9 @@ export class GameDetail implements OnInit,OnDestroy{
   private openedAt=0;
   ngOnInit(): void {
     this.openedAt=Date.now();
-    const id=Number();
-    const selectedGame=this.gameService.gameList().find(
-      game=>game.id ===id
-    );
-    console.log(`[lifecycle] opened: ${selectedGame?.title ?? 'Unknown game'}`)
-  }
+    const selectedGame = this.game();
+    console.log(`[lifecycle] opened: ${selectedGame?.external ?? 'Unknown game'}`);
+ }
   ngOnDestroy(): void {
     const selectedGame=this.game();
     const timeSpent=Math.round(
@@ -33,6 +30,6 @@ export class GameDetail implements OnInit,OnDestroy{
   private gameService=inject(GameService)
   private router=inject(Router)
 
-  game=computed(()=>
-    this.gameService.gameList().find(g=> g.id === Number(this.id())))
+  game = computed(() =>
+  this.gameService.gameList().find(g => g.gameID === this.id()))
 }
