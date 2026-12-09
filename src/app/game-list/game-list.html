@@ -1,10 +1,18 @@
 <div class="game-grid">
   <h2>Video Games</h2>
   <p class="completion-stats">Current Completion Rate: {{ completion() }}</p>
-  @for (game of gameList(); track game.gameID) {
+  @for (game of pagedGames(); track game.gameID) {
     <a [routerLink]="['/games', game.gameID]">{{ game.external | slice:0:10 | lowercase | gameDescriptionPipe:60 }}</a>
     <app-game-list-item [game]="game" [highlightColor]="'#1e3a5f'" (openGame)="onOpenGame($event)"></app-game-list-item>
   } @empty {
     <p>No games available.</p>
   }
 </div>
+<mat-paginator
+  [length]="gameList().length"
+  [pageIndex]="pageIndex()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[5, 10, 20]"
+  (page)="onPage($event)"
+  aria-label="Games pagination">
+</mat-paginator>
